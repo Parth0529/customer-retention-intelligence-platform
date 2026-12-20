@@ -232,3 +232,21 @@ pytest                        # Full suite (requires live PostgreSQL for integra
 
 **Parth Lahane**  
 GitHub: [https://github.com/Parth0529](https://github.com/Parth0529)
+
+## Live Application
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://retentioniq-parth.streamlit.app/)
+
+**Live Dashboard:** https://retentioniq-parth.streamlit.app/
+
+RetentionIQ is deployed on Streamlit Community Cloud and connected to a live Neon PostgreSQL database.
+
+- 7 interactive dashboard pages
+- 7,043 customer records analyzed
+- XGBoost churn prediction with SHAP explainability
+- Customer risk segmentation and retention recommendations
+- Interactive campaign ROI simulator
+- 37 automated tests passed locally
+
+**Deployment Stack:** Streamlit Community Cloud | Neon PostgreSQL | GitHub Actions
+
