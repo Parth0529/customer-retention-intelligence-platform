@@ -1,0 +1,366 @@
+{
+  "model_version": "v1.0.0",
+  "trained_at_utc": "2026-12-20T07:03:08.014890+00:00",
+  "selected_model": "XGBoost",
+  "selection_metric": "cross_validated_average_precision",
+  "calibration_method": "isotonic",
+  "calibration_oof_brier_scores": {
+    "none": 0.1604,
+    "sigmoid": 0.1335,
+    "isotonic": 0.1334
+  },
+  "selected_threshold": 0.34,
+  "oof_f1_optimal_threshold": 0.33,
+  "threshold_cost_assumptions": {
+    "cost_per_contact_usd": 40.0,
+    "assumed_save_rate": 0.25,
+    "assumed_retention_months": 6.0,
+    "avg_churned_monthly_charges_train_usd": 74.86,
+    "gross_value_per_saved_customer_usd": 449.16,
+    "disclaimer": "Illustrative assumptions only \u2014 not measured retention costs, save rates, or validated ROI."
+  },
+  "random_state": 42,
+  "test_size": 0.2,
+  "cv_folds": 5,
+  "scale_pos_weight_train": 2.7686,
+  "split_summary": {
+    "train_rows": 5634,
+    "train_churned": 1495,
+    "train_retained": 4139,
+    "train_churn_rate_pct": 26.54,
+    "test_rows": 1409,
+    "test_churned": 374,
+    "test_retained": 1035,
+    "test_churn_rate_pct": 26.54
+  },
+  "dataset_hashes": {
+    "cleaned_csv_sha256": "5400aefdcd0dd9ce1fa2c10dd47dd03785dcf6234b6b6d98837bf21b99974a8f",
+    "raw_csv_sha256": "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91"
+  },
+  "features": {
+    "target_column": "churn_flag",
+    "excluded_columns": [
+      "customer_id",
+      "churn_label",
+      "churned",
+      "churn_flag",
+      "total_charges_was_blank"
+    ],
+    "numeric_features": [
+      "tenure_months",
+      "monthly_charges",
+      "total_charges"
+    ],
+    "boolean_features": [
+      "is_senior_citizen",
+      "has_partner",
+      "has_dependents",
+      "paperless_billing"
+    ],
+    "categorical_features": [
+      "gender",
+      "phone_service",
+      "multiple_lines",
+      "internet_service",
+      "online_security",
+      "online_backup",
+      "device_protection",
+      "tech_support",
+      "streaming_tv",
+      "streaming_movies",
+      "contract_type",
+      "payment_method"
+    ],
+    "input_feature_names": [
+      "tenure_months",
+      "monthly_charges",
+      "total_charges",
+      "is_senior_citizen",
+      "has_partner",
+      "has_dependents",
+      "paperless_billing",
+      "gender",
+      "phone_service",
+      "multiple_lines",
+      "internet_service",
+      "online_security",
+      "online_backup",
+      "device_protection",
+      "tech_support",
+      "streaming_tv",
+      "streaming_movies",
+      "contract_type",
+      "payment_method"
+    ],
+    "transformed_feature_names": [
+      "num__tenure_months",
+      "num__monthly_charges",
+      "num__total_charges",
+      "bin__is_senior_citizen",
+      "bin__has_partner",
+      "bin__has_dependents",
+      "bin__paperless_billing",
+      "cat__gender_Female",
+      "cat__gender_Male",
+      "cat__phone_service_No",
+      "cat__phone_service_Yes",
+      "cat__multiple_lines_No",
+      "cat__multiple_lines_No phone service",
+      "cat__multiple_lines_Yes",
+      "cat__internet_service_DSL",
+      "cat__internet_service_Fiber optic",
+      "cat__internet_service_No",
+      "cat__online_security_No",
+      "cat__online_security_No internet service",
+      "cat__online_security_Yes",
+      "cat__online_backup_No",
+      "cat__online_backup_No internet service",
+      "cat__online_backup_Yes",
+      "cat__device_protection_No",
+      "cat__device_protection_No internet service",
+      "cat__device_protection_Yes",
+      "cat__tech_support_No",
+      "cat__tech_support_No internet service",
+      "cat__tech_support_Yes",
+      "cat__streaming_tv_No",
+      "cat__streaming_tv_No internet service",
+      "cat__streaming_tv_Yes",
+      "cat__streaming_movies_No",
+      "cat__streaming_movies_No internet service",
+      "cat__streaming_movies_Yes",
+      "cat__contract_type_Month-to-month",
+      "cat__contract_type_One year",
+      "cat__contract_type_Two year",
+      "cat__payment_method_Bank transfer (automatic)",
+      "cat__payment_method_Credit card (automatic)",
+      "cat__payment_method_Electronic check",
+      "cat__payment_method_Mailed check"
+    ],
+    "transformed_feature_count": 42
+  },
+  "best_hyperparameters": {
+    "DummyClassifier": {
+      "strategy": "most_frequent"
+    },
+    "LogisticRegression": {
+      "classifier__C": 0.5
+    },
+    "RandomForest": {
+      "classifier__max_depth": 10,
+      "classifier__min_samples_leaf": 5,
+      "classifier__n_estimators": 150
+    },
+    "XGBoost": {
+      "classifier__colsample_bytree": 0.8,
+      "classifier__learning_rate": 0.03,
+      "classifier__max_depth": 3,
+      "classifier__n_estimators": 300,
+      "classifier__subsample": 0.8
+    }
+  },
+  "cv_results": {
+    "DummyClassifier": {
+      "average_precision": 0.2654,
+      "average_precision_std": 0.0001,
+      "roc_auc": 0.5,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "balanced_accuracy": 0.5,
+      "accuracy": 0.7346,
+      "brier_score": 0.2654,
+      "cv_tuning_time_sec": 0.17
+    },
+    "LogisticRegression": {
+      "average_precision": 0.6602,
+      "average_precision_std": 0.0197,
+      "roc_auc": 0.8459,
+      "f1": 0.6286,
+      "precision": 0.5174,
+      "recall": 0.8013,
+      "balanced_accuracy": 0.7656,
+      "accuracy": 0.7488,
+      "brier_score": 0.1653,
+      "cv_tuning_time_sec": 1.39
+    },
+    "RandomForest": {
+      "average_precision": 0.6604,
+      "average_precision_std": 0.0198,
+      "roc_auc": 0.8467,
+      "f1": 0.635,
+      "precision": 0.5349,
+      "recall": 0.7819,
+      "balanced_accuracy": 0.768,
+      "accuracy": 0.7615,
+      "brier_score": 0.1578,
+      "cv_tuning_time_sec": 43.41
+    },
+    "XGBoost": {
+      "average_precision": 0.6693,
+      "average_precision_std": 0.0225,
+      "roc_auc": 0.8489,
+      "f1": 0.6309,
+      "precision": 0.5196,
+      "recall": 0.8033,
+      "balanced_accuracy": 0.7675,
+      "accuracy": 0.7506,
+      "brier_score": 0.1604,
+      "cv_tuning_time_sec": 8.74
+    }
+  },
+  "held_out_test_results_default_0_50": {
+    "DummyClassifier": {
+      "threshold": 0.5,
+      "accuracy": 0.7346,
+      "balanced_accuracy": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5,
+      "average_precision": 0.2654,
+      "brier_score": 0.2654,
+      "confusion_matrix": {
+        "tn": 1035,
+        "fp": 0,
+        "fn": 374,
+        "tp": 0
+      },
+      "fit_time_sec": 0.0166,
+      "inference_time_sec": 0.0062
+    },
+    "LogisticRegression": {
+      "threshold": 0.5,
+      "accuracy": 0.7374,
+      "balanced_accuracy": 0.7521,
+      "precision": 0.5034,
+      "recall": 0.7834,
+      "f1": 0.613,
+      "roc_auc": 0.8417,
+      "average_precision": 0.6339,
+      "brier_score": 0.1686,
+      "confusion_matrix": {
+        "tn": 746,
+        "fp": 289,
+        "fn": 81,
+        "tp": 293
+      },
+      "fit_time_sec": 0.0329,
+      "inference_time_sec": 0.0064
+    },
+    "RandomForest": {
+      "threshold": 0.5,
+      "accuracy": 0.7573,
+      "balanced_accuracy": 0.7639,
+      "precision": 0.5291,
+      "recall": 0.7781,
+      "f1": 0.6299,
+      "roc_auc": 0.8412,
+      "average_precision": 0.6544,
+      "brier_score": 0.161,
+      "confusion_matrix": {
+        "tn": 776,
+        "fp": 259,
+        "fn": 83,
+        "tp": 291
+      },
+      "fit_time_sec": 0.6544,
+      "inference_time_sec": 0.0335
+    },
+    "XGBoost": {
+      "threshold": 0.5,
+      "accuracy": 0.8091,
+      "balanced_accuracy": 0.7283,
+      "precision": 0.6688,
+      "recall": 0.5561,
+      "f1": 0.6073,
+      "roc_auc": 0.8468,
+      "average_precision": 0.6643,
+      "brier_score": 0.1348,
+      "confusion_matrix": {
+        "tn": 932,
+        "fp": 103,
+        "fn": 166,
+        "tp": 208
+      },
+      "fit_time_sec": 1.03,
+      "inference_time_sec": 0.0527
+    }
+  },
+  "selected_model_oof_default_0_50": {
+    "threshold": 0.5,
+    "accuracy": 0.8071,
+    "balanced_accuracy": 0.7202,
+    "precision": 0.6711,
+    "recall": 0.5351,
+    "f1": 0.5955,
+    "roc_auc": 0.8484,
+    "average_precision": 0.666,
+    "brier_score": 0.1334,
+    "confusion_matrix": {
+      "tn": 3747,
+      "fp": 392,
+      "fn": 695,
+      "tp": 800
+    }
+  },
+  "selected_model_oof_frozen_threshold": {
+    "threshold": 0.34,
+    "accuracy": 0.7907,
+    "balanced_accuracy": 0.7621,
+    "precision": 0.5888,
+    "recall": 0.701,
+    "f1": 0.64,
+    "roc_auc": 0.8484,
+    "average_precision": 0.666,
+    "brier_score": 0.1334,
+    "confusion_matrix": {
+      "tn": 3407,
+      "fp": 732,
+      "fn": 447,
+      "tp": 1048
+    }
+  },
+  "selected_model_test_frozen_threshold": {
+    "threshold": 0.34,
+    "accuracy": 0.7743,
+    "balanced_accuracy": 0.7601,
+    "precision": 0.5571,
+    "recall": 0.7299,
+    "f1": 0.6319,
+    "roc_auc": 0.8468,
+    "average_precision": 0.6643,
+    "brier_score": 0.1348,
+    "confusion_matrix": {
+      "tn": 818,
+      "fp": 217,
+      "fn": 101,
+      "tp": 273
+    },
+    "fit_time_sec": 1.03,
+    "inference_time_sec": 0.0527
+  },
+  "package_versions": {
+    "python": "3.13.7",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.10.0",
+    "xgboost": "3.4.1",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2"
+  },
+  "saved_figures": [
+    "C:\\Users\\Parth\\customer-retention-intelligence-platform\\models\\figures\\model_comparison.png",
+    "C:\\Users\\Parth\\customer-retention-intelligence-platform\\models\\figures\\roc_curves.png",
+    "C:\\Users\\Parth\\customer-retention-intelligence-platform\\models\\figures\\precision_recall_curves.png",
+    "C:\\Users\\Parth\\customer-retention-intelligence-platform\\models\\figures\\confusion_matrices.png",
+    "C:\\Users\\Parth\\customer-retention-intelligence-platform\\models\\figures\\calibration_curves.png",
+    "C:\\Users\\Parth\\customer-retention-intelligence-platform\\models\\figures\\threshold_analysis.png"
+  ],
+  "limitations": [
+    "IBM Telco dataset is a retrospective cross-sectional snapshot, not a prospective forecasting dataset.",
+    "Random stratified split evaluates cross-sectional generalization, not future temporal forecasting performance.",
+    "Earlier Phase 3 EDA examined the full dataset prior to modeling.",
+    "No independent external dataset validation has been performed.",
+    "total_charges reflects cumulative snapshot billing; retained as a snapshot feature and correlated with tenure_months."
+  ]
+}

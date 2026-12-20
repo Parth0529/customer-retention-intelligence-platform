@@ -1,0 +1,371 @@
+{
+  "intelligence_version": "p5-v1.0.0",
+  "generated_at_utc": "2026-12-20T16:40:55.609147+00:00",
+  "model_version": "v1.0.0",
+  "selected_model": "XGBoost",
+  "calibration_method": "isotonic",
+  "frozen_classification_threshold": 0.34,
+  "risk_tier_config": {
+    "medium_min": 0.2,
+    "high_min": 0.4,
+    "critical_min": 0.65,
+    "tier_ranges": {
+      "Low": "[0.00, 0.20)",
+      "Medium": "[0.20, 0.40)",
+      "High": "[0.40, 0.65)",
+      "Critical": "[0.65, 1.00]"
+    },
+    "note": "Risk tiers are independent of the frozen 0.34 binary classification threshold used to set predicted_churn."
+  },
+  "prioritization_config": {
+    "illustrative_horizon_months": 6.0,
+    "probability_weight": 0.55,
+    "exposure_weight": 0.45,
+    "note": "illustrative_revenue_exposure = predicted_probability * monthly_charges * horizon_months. This is NOT actual realized financial loss."
+  },
+  "protected_columns_excluded_from_rules": [
+    "gender",
+    "has_dependents",
+    "has_partner",
+    "is_senior_citizen"
+  ],
+  "shap_validation": {
+    "explanation_space": "raw_model_margin_log_odds",
+    "n_folds_averaged": 5,
+    "feature_perturbation": "tree_path_dependent",
+    "base_value_raw_margin_by_split": {
+      "test_holdout": 0.019199,
+      "train_oof": 0.019199
+    },
+    "max_additivity_abs_error_by_split": {
+      "test_holdout": 1.006e-06,
+      "train_oof": 1.256e-06
+    }
+  },
+  "split_counts": {
+    "test_holdout": 1409,
+    "train_oof": 5634
+  },
+  "tier_breakdown": [
+    {
+      "evaluation_split": "test_holdout",
+      "risk_tier": "Critical",
+      "customer_count": 120,
+      "avg_prob": 0.8110079333333334,
+      "monthly_rev_at_risk": 7881.52,
+      "illustrative_exposure": 47289.04,
+      "flagged_churn": 120
+    },
+    {
+      "evaluation_split": "test_holdout",
+      "risk_tier": "High",
+      "customer_count": 275,
+      "avg_prob": 0.5330644945454546,
+      "monthly_rev_at_risk": 10989.08,
+      "illustrative_exposure": 65933.92,
+      "flagged_churn": 275
+    },
+    {
+      "evaluation_split": "test_holdout",
+      "risk_tier": "Low",
+      "customer_count": 757,
+      "avg_prob": 0.06888381902245708,
+      "monthly_rev_at_risk": 3318.86,
+      "illustrative_exposure": 19913.84,
+      "flagged_churn": 0
+    },
+    {
+      "evaluation_split": "test_holdout",
+      "risk_tier": "Medium",
+      "customer_count": 257,
+      "avg_prob": 0.3106484319066148,
+      "monthly_rev_at_risk": 5633.86,
+      "illustrative_exposure": 33803.41,
+      "flagged_churn": 95
+    },
+    {
+      "evaluation_split": "train_oof",
+      "risk_tier": "Critical",
+      "customer_count": 514,
+      "avg_prob": 0.7968124299610896,
+      "monthly_rev_at_risk": 33550.3,
+      "illustrative_exposure": 201301.76,
+      "flagged_churn": 514
+    },
+    {
+      "evaluation_split": "train_oof",
+      "risk_tier": "High",
+      "customer_count": 1000,
+      "avg_prob": 0.533732167,
+      "monthly_rev_at_risk": 40868.01,
+      "illustrative_exposure": 245207.1,
+      "flagged_churn": 1000
+    },
+    {
+      "evaluation_split": "train_oof",
+      "risk_tier": "Low",
+      "customer_count": 2937,
+      "avg_prob": 0.06690715287708546,
+      "monthly_rev_at_risk": 12300.58,
+      "illustrative_exposure": 73803.52,
+      "flagged_churn": 0
+    },
+    {
+      "evaluation_split": "train_oof",
+      "risk_tier": "Medium",
+      "customer_count": 1183,
+      "avg_prob": 0.3000700338123415,
+      "monthly_rev_at_risk": 24968.37,
+      "illustrative_exposure": 149810.34,
+      "flagged_churn": 266
+    }
+  ],
+  "action_breakdown": [
+    {
+      "evaluation_split": "test_holdout",
+      "action_code": "AUTOPAY_INCENTIVE",
+      "recommendation_priority": "Medium",
+      "customer_count": 54,
+      "total_est_cost_usd": 1080.0
+    },
+    {
+      "evaluation_split": "test_holdout",
+      "action_code": "FIBER_SUPPORT_BUNDLE",
+      "recommendation_priority": "Critical",
+      "customer_count": 6,
+      "total_est_cost_usd": 210.0
+    },
+    {
+      "evaluation_split": "test_holdout",
+      "action_code": "FIBER_SUPPORT_BUNDLE",
+      "recommendation_priority": "High",
+      "customer_count": 248,
+      "total_est_cost_usd": 8680.0
+    },
+    {
+      "evaluation_split": "test_holdout",
+      "action_code": "MONITOR_ONLY",
+      "recommendation_priority": "Low",
+      "customer_count": 757,
+      "total_est_cost_usd": 0.0
+    },
+    {
+      "evaluation_split": "test_holdout",
+      "action_code": "ONBOARDING_CONTRACT_MIGRATION",
+      "recommendation_priority": "Critical",
+      "customer_count": 114,
+      "total_est_cost_usd": 5130.0
+    },
+    {
+      "evaluation_split": "test_holdout",
+      "action_code": "ONBOARDING_CONTRACT_MIGRATION",
+      "recommendation_priority": "High",
+      "customer_count": 146,
+      "total_est_cost_usd": 6570.0
+    },
+    {
+      "evaluation_split": "test_holdout",
+      "action_code": "PROACTIVE_CHECK_IN",
+      "recommendation_priority": "Medium",
+      "customer_count": 45,
+      "total_est_cost_usd": 675.0
+    },
+    {
+      "evaluation_split": "test_holdout",
+      "action_code": "PROTECTION_TRIAL",
+      "recommendation_priority": "Medium",
+      "customer_count": 31,
+      "total_est_cost_usd": 775.0
+    },
+    {
+      "evaluation_split": "test_holdout",
+      "action_code": "VALUE_PLAN_REVIEW",
+      "recommendation_priority": "High",
+      "customer_count": 8,
+      "total_est_cost_usd": 320.0
+    },
+    {
+      "evaluation_split": "train_oof",
+      "action_code": "AUTOPAY_INCENTIVE",
+      "recommendation_priority": "Medium",
+      "customer_count": 238,
+      "total_est_cost_usd": 4760.0
+    },
+    {
+      "evaluation_split": "train_oof",
+      "action_code": "FIBER_SUPPORT_BUNDLE",
+      "recommendation_priority": "Critical",
+      "customer_count": 42,
+      "total_est_cost_usd": 1470.0
+    },
+    {
+      "evaluation_split": "train_oof",
+      "action_code": "FIBER_SUPPORT_BUNDLE",
+      "recommendation_priority": "High",
+      "customer_count": 1027,
+      "total_est_cost_usd": 35945.0
+    },
+    {
+      "evaluation_split": "train_oof",
+      "action_code": "MONITOR_ONLY",
+      "recommendation_priority": "Low",
+      "customer_count": 2937,
+      "total_est_cost_usd": 0.0
+    },
+    {
+      "evaluation_split": "train_oof",
+      "action_code": "ONBOARDING_CONTRACT_MIGRATION",
+      "recommendation_priority": "Critical",
+      "customer_count": 472,
+      "total_est_cost_usd": 21240.0
+    },
+    {
+      "evaluation_split": "train_oof",
+      "action_code": "ONBOARDING_CONTRACT_MIGRATION",
+      "recommendation_priority": "High",
+      "customer_count": 519,
+      "total_est_cost_usd": 23355.0
+    },
+    {
+      "evaluation_split": "train_oof",
+      "action_code": "PROACTIVE_CHECK_IN",
+      "recommendation_priority": "Medium",
+      "customer_count": 219,
+      "total_est_cost_usd": 3285.0
+    },
+    {
+      "evaluation_split": "train_oof",
+      "action_code": "PROTECTION_TRIAL",
+      "recommendation_priority": "Medium",
+      "customer_count": 141,
+      "total_est_cost_usd": 3525.0
+    },
+    {
+      "evaluation_split": "train_oof",
+      "action_code": "VALUE_PLAN_REVIEW",
+      "recommendation_priority": "High",
+      "customer_count": 39,
+      "total_est_cost_usd": 1560.0
+    }
+  ],
+  "campaign_scenarios_holdout": [
+    {
+      "scenario_name": "Conservative ($10k, 15% save, 6 mo)",
+      "contact_budget_usd": 10000.0,
+      "intervention_cost_mode": "flat_per_customer",
+      "assumed_save_rate": 0.15,
+      "retention_months": 6.0,
+      "target_tiers": [
+        "High",
+        "Critical"
+      ],
+      "rank_by": "illustrative_revenue_exposure",
+      "eligible_customers": 395,
+      "targeted_customers": 250,
+      "total_campaign_cost_usd": 10000.0,
+      "budget_utilization_pct": 100.0,
+      "expected_saved_customers": 25.34,
+      "gross_retained_revenue_usd": 13113.62,
+      "net_benefit_usd": 3113.62,
+      "roi_pct": 31.14,
+      "break_even_save_rate": 0.1144,
+      "break_even_retention_months": 4.58,
+      "scenario_label": "HYPOTHETICAL_SCENARIO_NOT_VALIDATED_FORECAST",
+      "evaluation_split": "test_holdout"
+    },
+    {
+      "scenario_name": "Base Case ($20k, 25% save, 6 mo)",
+      "contact_budget_usd": 20000.0,
+      "intervention_cost_mode": "flat_per_customer",
+      "assumed_save_rate": 0.25,
+      "retention_months": 6.0,
+      "target_tiers": [
+        "High",
+        "Critical"
+      ],
+      "rank_by": "illustrative_revenue_exposure",
+      "eligible_customers": 395,
+      "targeted_customers": 395,
+      "total_campaign_cost_usd": 15800.0,
+      "budget_utilization_pct": 79.0,
+      "expected_saved_customers": 60.98,
+      "gross_retained_revenue_usd": 28305.75,
+      "net_benefit_usd": 12505.75,
+      "roi_pct": 79.15,
+      "break_even_save_rate": 0.1395,
+      "break_even_retention_months": 3.35,
+      "scenario_label": "HYPOTHETICAL_SCENARIO_NOT_VALIDATED_FORECAST",
+      "evaluation_split": "test_holdout"
+    },
+    {
+      "scenario_name": "Rule-Based Costs ($20k, 25% save, 6 mo)",
+      "contact_budget_usd": 20000.0,
+      "intervention_cost_mode": "recommended_per_customer",
+      "assumed_save_rate": 0.25,
+      "retention_months": 6.0,
+      "target_tiers": [
+        "Medium",
+        "High",
+        "Critical"
+      ],
+      "rank_by": "illustrative_revenue_exposure",
+      "eligible_customers": 652,
+      "targeted_customers": 511,
+      "total_campaign_cost_usd": 19995.0,
+      "budget_utilization_pct": 99.98,
+      "expected_saved_customers": 69.14,
+      "gross_retained_revenue_usd": 34019.53,
+      "net_benefit_usd": 14024.53,
+      "roi_pct": 70.14,
+      "break_even_save_rate": 0.1469,
+      "break_even_retention_months": 3.53,
+      "scenario_label": "HYPOTHETICAL_SCENARIO_NOT_VALIDATED_FORECAST",
+      "evaluation_split": "test_holdout"
+    },
+    {
+      "scenario_name": "Optimistic ($35k, 35% save, 9 mo)",
+      "contact_budget_usd": 35000.0,
+      "intervention_cost_mode": "flat_per_customer",
+      "assumed_save_rate": 0.35,
+      "retention_months": 9.0,
+      "target_tiers": [
+        "Medium",
+        "High",
+        "Critical"
+      ],
+      "rank_by": "illustrative_revenue_exposure",
+      "eligible_customers": 652,
+      "targeted_customers": 652,
+      "total_campaign_cost_usd": 26080.0,
+      "budget_utilization_pct": 74.51,
+      "expected_saved_customers": 113.31,
+      "gross_retained_revenue_usd": 77188.82,
+      "net_benefit_usd": 51108.82,
+      "roi_pct": 195.97,
+      "break_even_save_rate": 0.1183,
+      "break_even_retention_months": 3.04,
+      "scenario_label": "HYPOTHETICAL_SCENARIO_NOT_VALIDATED_FORECAST",
+      "evaluation_split": "test_holdout"
+    }
+  ],
+  "database_counts": {
+    "customer_retention_intelligence": {
+      "total": 7043,
+      "test_holdout": 1409,
+      "train_oof": 5634
+    },
+    "shap_global_importance_rows": 122
+  },
+  "output_files": {
+    "customer_retention_intelligence_csv": "models/intelligence/customer_retention_intelligence.csv",
+    "shap_global_importance_csv": "models/intelligence/shap_global_importance.csv",
+    "campaign_scenarios_csv": "models/intelligence/campaign_scenarios.csv",
+    "summary_json": "models/intelligence/retention_intelligence_summary.json"
+  },
+  "disclaimers": [
+    "IBM Telco dataset is a retrospective cross-sectional snapshot, not a prospective forecast.",
+    "SHAP explains average raw margins (log-odds) of the 5 fold XGBoost classifiers, not calibrated probabilities directly.",
+    "Rule-based retention actions are heuristic suggestions with no causal effectiveness claims.",
+    "Campaign simulation outputs are hypothetical scenarios, not validated ROI forecasts."
+  ]
+}

@@ -1,0 +1,123 @@
+importance_rank,feature_level,feature_name,original_feature,display_name,mean_abs_shap,mean_shap,pct_of_total_abs_shap,model_version,evaluation_split,explanation_space
+1,original,contract_type,contract_type,Contract Type,0.7516318988690381,-0.17760646317495873,24.580247115132607,v1.0.0,test_holdout,raw_model_margin_log_odds
+2,original,tenure_months,tenure_months,Tenure (months),0.43057682508513256,-0.13403874042366984,14.080941453611528,v1.0.0,test_holdout,raw_model_margin_log_odds
+3,original,online_security,online_security,Online Security,0.25604933019038983,-0.05902657198496273,8.373454904207797,v1.0.0,test_holdout,raw_model_margin_log_odds
+4,original,internet_service,internet_service,Internet Service,0.2530825772940146,-0.05179443958182179,8.276434648106155,v1.0.0,test_holdout,raw_model_margin_log_odds
+5,original,monthly_charges,monthly_charges,Monthly Charges,0.2415330870920201,-0.08034799742173691,7.898737368831567,v1.0.0,test_holdout,raw_model_margin_log_odds
+6,original,tech_support,tech_support,Tech Support,0.1931937725316745,-0.047861063098734384,6.3179206165659085,v1.0.0,test_holdout,raw_model_margin_log_odds
+7,original,payment_method,payment_method,Payment Method,0.18873939086960165,-0.04138793033701985,6.172251170972111,v1.0.0,test_holdout,raw_model_margin_log_odds
+8,original,total_charges,total_charges,Total Charges,0.15843251164169897,-0.06204856989010925,5.181140253738241,v1.0.0,test_holdout,raw_model_margin_log_odds
+9,original,paperless_billing,paperless_billing,Paperless Billing,0.12293608434540614,-0.020254280322183085,4.0203181066738845,v1.0.0,test_holdout,raw_model_margin_log_odds
+10,original,multiple_lines,multiple_lines,Multiple Lines,0.11506723263600656,-0.014065928145648781,3.7629869319054814,v1.0.0,test_holdout,raw_model_margin_log_odds
+11,original,streaming_movies,streaming_movies,Streaming Movies,0.08132392136173361,-0.014655349820294088,2.659496073078873,v1.0.0,test_holdout,raw_model_margin_log_odds
+12,original,online_backup,online_backup,Online Backup,0.07072081525521998,-0.008733639455163048,2.312747925909713,v1.0.0,test_holdout,raw_model_margin_log_odds
+13,original,streaming_tv,streaming_tv,Streaming TV,0.059440805949570324,-0.0035189381726624014,1.9438633474198188,v1.0.0,test_holdout,raw_model_margin_log_odds
+14,original,has_dependents,has_dependents,Has Dependents,0.05352234643820545,-0.010399349478375485,1.7503148863324813,v1.0.0,test_holdout,raw_model_margin_log_odds
+15,original,is_senior_citizen,is_senior_citizen,Senior Citizen,0.03731636308075396,-0.005198371014646599,1.2203386090227144,v1.0.0,test_holdout,raw_model_margin_log_odds
+16,original,gender,gender,Gender,0.017409306973612107,-0.001671544032758113,0.5693279757797337,v1.0.0,test_holdout,raw_model_margin_log_odds
+17,original,phone_service,phone_service,Phone Service,0.016540391905090494,-0.003395490065108616,0.5409122750378405,v1.0.0,test_holdout,raw_model_margin_log_odds
+18,original,device_protection,device_protection,Device Protection,0.005355984020086393,-0.0015428718779723117,0.17515410263523612,v1.0.0,test_holdout,raw_model_margin_log_odds
+19,original,has_partner,has_partner,Has Partner,0.004996933022884465,0.001068583845390262,0.16341223503829436,v1.0.0,test_holdout,raw_model_margin_log_odds
+1,transformed,cat__contract_type_Month-to-month,contract_type,Contract Type,0.608216301856776,-0.10983837497750432,19.262893411103484,v1.0.0,test_holdout,raw_model_margin_log_odds
+2,transformed,num__tenure_months,tenure_months,Tenure (months),0.43057682508513256,-0.13403874042366984,13.63685166212362,v1.0.0,test_holdout,raw_model_margin_log_odds
+3,transformed,cat__online_security_No,online_security,Online Security,0.25135041425484483,-0.0576803203114303,7.9605499291071675,v1.0.0,test_holdout,raw_model_margin_log_odds
+4,transformed,num__monthly_charges,monthly_charges,Monthly Charges,0.2415330870920201,-0.08034799742173691,7.649624151317087,v1.0.0,test_holdout,raw_model_margin_log_odds
+5,transformed,cat__internet_service_Fiber optic,internet_service,Internet Service,0.22135676615114655,-0.043333036944830636,7.010617405648204,v1.0.0,test_holdout,raw_model_margin_log_odds
+6,transformed,cat__tech_support_No,tech_support,Tech Support,0.18498415452391156,-0.04462025351528243,5.858655942727929,v1.0.0,test_holdout,raw_model_margin_log_odds
+7,transformed,cat__contract_type_Two year,contract_type,Contract Type,0.1775608066913614,-0.05184214278616704,5.623550179177329,v1.0.0,test_holdout,raw_model_margin_log_odds
+8,transformed,cat__payment_method_Electronic check,payment_method,Payment Method,0.1726770605270622,-0.03270862885639127,5.468876452868799,v1.0.0,test_holdout,raw_model_margin_log_odds
+9,transformed,num__total_charges,total_charges,Total Charges,0.15843251164169897,-0.06204856989010925,5.017735590596057,v1.0.0,test_holdout,raw_model_margin_log_odds
+10,transformed,bin__paperless_billing,paperless_billing,Paperless Billing,0.12293608434540614,-0.020254280322183085,3.8935238695421095,v1.0.0,test_holdout,raw_model_margin_log_odds
+11,transformed,cat__multiple_lines_No,multiple_lines,Multiple Lines,0.10658982243677081,-0.013750779641444517,3.375819395237882,v1.0.0,test_holdout,raw_model_margin_log_odds
+12,transformed,cat__streaming_movies_Yes,streaming_movies,Streaming Movies,0.07310096510204128,-0.014209069691022043,2.315189669712285,v1.0.0,test_holdout,raw_model_margin_log_odds
+13,transformed,cat__online_backup_No,online_backup,Online Backup,0.06637838657917623,-0.007817021729404775,2.102278057283625,v1.0.0,test_holdout,raw_model_margin_log_odds
+14,transformed,bin__has_dependents,has_dependents,Has Dependents,0.05352234643820545,-0.010399349478375485,1.69511282647943,v1.0.0,test_holdout,raw_model_margin_log_odds
+15,transformed,cat__streaming_tv_Yes,streaming_tv,Streaming TV,0.047167189366258896,-0.004180230265066842,1.4938378640787109,v1.0.0,test_holdout,raw_model_margin_log_odds
+16,transformed,bin__is_senior_citizen,is_senior_citizen,Senior Citizen,0.03731636308075396,-0.005198371014646599,1.181851131448085,v1.0.0,test_holdout,raw_model_margin_log_odds
+17,transformed,cat__contract_type_One year,contract_type,Contract Type,0.03187404714049951,-0.015925945411287522,1.0094868729653232,v1.0.0,test_holdout,raw_model_margin_log_odds
+18,transformed,cat__internet_service_DSL,internet_service,Internet Service,0.02586445039849538,-0.003814855386568556,0.819156194337442,v1.0.0,test_holdout,raw_model_margin_log_odds
+19,transformed,cat__payment_method_Mailed check,payment_method,Payment Method,0.01676734636255242,-0.004070101934080296,0.5310406919098968,v1.0.0,test_holdout,raw_model_margin_log_odds
+20,transformed,cat__streaming_tv_No,streaming_tv,Streaming TV,0.016492039476223658,0.0006612920924044417,0.5223214136029788,v1.0.0,test_holdout,raw_model_margin_log_odds
+21,transformed,cat__gender_Female,gender,Gender,0.015473715379271539,-0.0015448515618256236,0.49006994569976214,v1.0.0,test_holdout,raw_model_margin_log_odds
+22,transformed,cat__phone_service_No,phone_service,Phone Service,0.013365092823805548,-0.003033785680326288,0.4232875010231069,v1.0.0,test_holdout,raw_model_margin_log_odds
+23,transformed,cat__internet_service_No,internet_service,Internet Service,0.011619560214393383,-0.004646547250422598,0.3680045227503053,v1.0.0,test_holdout,raw_model_margin_log_odds
+24,transformed,cat__streaming_movies_No,streaming_movies,Streaming Movies,0.0109440744604824,-0.00044628012927204155,0.3466111302375045,v1.0.0,test_holdout,raw_model_margin_log_odds
+25,transformed,cat__tech_support_Yes,tech_support,Tech Support,0.009310503732230146,-0.0032408095834519693,0.29487411049344664,v1.0.0,test_holdout,raw_model_margin_log_odds
+26,transformed,cat__multiple_lines_Yes,multiple_lines,Multiple Lines,0.009292764311448215,-9.263378232421723e-05,0.2943122831128686,v1.0.0,test_holdout,raw_model_margin_log_odds
+27,transformed,cat__payment_method_Bank transfer (automatic),payment_method,Payment Method,0.00625778383174964,-0.0018040109423513603,0.1981910425168212,v1.0.0,test_holdout,raw_model_margin_log_odds
+28,transformed,cat__payment_method_Credit card (automatic),payment_method,Payment Method,0.005788776951904265,-0.002805188604196979,0.18333706785689322,v1.0.0,test_holdout,raw_model_margin_log_odds
+29,transformed,cat__device_protection_No,device_protection,Device Protection,0.005676618130194885,-0.001348240365750426,0.17978487199974974,v1.0.0,test_holdout,raw_model_margin_log_odds
+30,transformed,bin__has_partner,has_partner,Has Partner,0.004996933022884465,0.001068583845390262,0.15825848124819417,v1.0.0,test_holdout,raw_model_margin_log_odds
+31,transformed,cat__online_backup_Yes,online_backup,Online Backup,0.004342073224430976,-0.0004250561572698752,0.1375183359112203,v1.0.0,test_holdout,raw_model_margin_log_odds
+32,transformed,cat__online_security_Yes,online_security,Online Security,0.003925988982438862,-0.000795020073549981,0.12434048063331091,v1.0.0,test_holdout,raw_model_margin_log_odds
+33,transformed,cat__phone_service_Yes,phone_service,Phone Service,0.0031758558975993373,-0.00036170438478232787,0.1005829233082383,v1.0.0,test_holdout,raw_model_margin_log_odds
+34,transformed,cat__gender_Male,gender,Gender,0.0028752265896779053,-0.00012669247093248897,0.09106165546805464,v1.0.0,test_holdout,raw_model_margin_log_odds
+35,transformed,cat__device_protection_Yes,device_protection,Device Protection,0.0021101043904539762,-0.00019463151222188442,0.06682937605507983,v1.0.0,test_holdout,raw_model_margin_log_odds
+36,transformed,cat__online_security_No internet service,online_security,Online Security,0.001699037976633866,-0.0005512315999824579,0.05381044103126003,v1.0.0,test_holdout,raw_model_margin_log_odds
+37,transformed,cat__online_backup_No internet service,online_backup,Online Backup,0.0009930168839399167,-0.0004915615684883927,0.03144996004277623,v1.0.0,test_holdout,raw_model_margin_log_odds
+38,transformed,cat__multiple_lines_No phone service,multiple_lines,Multiple Lines,0.0009062880147445122,-0.0002225147218800721,0.02870315934395179,v1.0.0,test_holdout,raw_model_margin_log_odds
+39,transformed,cat__device_protection_No internet service,device_protection,Device Protection,0.0,0.0,0.0,v1.0.0,test_holdout,raw_model_margin_log_odds
+40,transformed,cat__streaming_movies_No internet service,streaming_movies,Streaming Movies,0.0,0.0,0.0,v1.0.0,test_holdout,raw_model_margin_log_odds
+41,transformed,cat__tech_support_No internet service,tech_support,Tech Support,0.0,0.0,0.0,v1.0.0,test_holdout,raw_model_margin_log_odds
+42,transformed,cat__streaming_tv_No internet service,streaming_tv,Streaming TV,0.0,0.0,0.0,v1.0.0,test_holdout,raw_model_margin_log_odds
+1,original,contract_type,contract_type,Contract Type,0.7517553999758432,-0.17720245324352843,24.562151118497354,v1.0.0,train_oof,raw_model_margin_log_odds
+2,original,tenure_months,tenure_months,Tenure (months),0.42753435499276365,-0.14631680856415238,13.968856673352795,v1.0.0,train_oof,raw_model_margin_log_odds
+3,original,online_security,online_security,Online Security,0.25616719461703347,-0.06047669803463343,8.369766743261552,v1.0.0,train_oof,raw_model_margin_log_odds
+4,original,internet_service,internet_service,Internet Service,0.2529157282954215,-0.04919564954666714,8.26353138113352,v1.0.0,train_oof,raw_model_margin_log_odds
+5,original,monthly_charges,monthly_charges,Monthly Charges,0.24236747734440214,-0.07013077320675766,7.918887719241504,v1.0.0,train_oof,raw_model_margin_log_odds
+6,original,tech_support,tech_support,Tech Support,0.19328286598679326,-0.049655925690290086,6.315143147806378,v1.0.0,train_oof,raw_model_margin_log_odds
+7,original,payment_method,payment_method,Payment Method,0.18786760830326107,-0.03922876173606458,6.138210095416205,v1.0.0,train_oof,raw_model_margin_log_odds
+8,original,total_charges,total_charges,Total Charges,0.15972081361397272,-0.06593169514018411,5.218568115216481,v1.0.0,train_oof,raw_model_margin_log_odds
+9,original,paperless_billing,paperless_billing,Paperless Billing,0.1232016492538266,-0.021936977358226906,4.025375178040405,v1.0.0,train_oof,raw_model_margin_log_odds
+10,original,multiple_lines,multiple_lines,Multiple Lines,0.11435865876428919,-0.010322623283648708,3.7364475976725995,v1.0.0,train_oof,raw_model_margin_log_odds
+11,original,streaming_movies,streaming_movies,Streaming Movies,0.08145110400160692,-0.01191989224739606,2.6612570063616454,v1.0.0,train_oof,raw_model_margin_log_odds
+12,original,online_backup,online_backup,Online Backup,0.07184403655723054,-0.011504243747781535,2.347364691944015,v1.0.0,train_oof,raw_model_margin_log_odds
+13,original,streaming_tv,streaming_tv,Streaming TV,0.059940356210602626,-0.0005962976392258488,1.9584350007844211,v1.0.0,train_oof,raw_model_margin_log_odds
+14,original,has_dependents,has_dependents,Has Dependents,0.053937326359185245,-0.009792074293215084,1.7622976316559753,v1.0.0,train_oof,raw_model_margin_log_odds
+15,original,is_senior_citizen,is_senior_citizen,Senior Citizen,0.03774182962985283,-0.004405132757060011,1.23314115586907,v1.0.0,train_oof,raw_model_margin_log_odds
+16,original,gender,gender,Gender,0.018709240730045103,-0.0027371794341607175,0.6112881904652503,v1.0.0,train_oof,raw_model_margin_log_odds
+17,original,phone_service,phone_service,Phone Service,0.01740419754480627,-0.002353329081184498,0.568648432994893,v1.0.0,train_oof,raw_model_margin_log_odds
+18,original,device_protection,device_protection,Device Protection,0.005385323114935518,-0.001459791530350319,0.17595499836147982,v1.0.0,train_oof,raw_model_margin_log_odds
+19,original,has_partner,has_partner,Has Partner,0.0050400883681222305,0.00102685436670907,0.1646751219244677,v1.0.0,train_oof,raw_model_margin_log_odds
+1,transformed,cat__contract_type_Month-to-month,contract_type,Contract Type,0.6045845516033965,-0.10629955237644724,19.134972690147173,v1.0.0,train_oof,raw_model_margin_log_odds
+2,transformed,num__tenure_months,tenure_months,Tenure (months),0.42753435499276365,-0.14631680856415238,13.53137155951151,v1.0.0,train_oof,raw_model_margin_log_odds
+3,transformed,cat__online_security_No,online_security,Online Security,0.2512996127446105,-0.05898662723301999,7.953579386307408,v1.0.0,train_oof,raw_model_margin_log_odds
+4,transformed,num__monthly_charges,monthly_charges,Monthly Charges,0.24236747734440214,-0.07013077320675766,7.670879197401814,v1.0.0,train_oof,raw_model_margin_log_odds
+5,transformed,cat__internet_service_Fiber optic,internet_service,Internet Service,0.22160039773256457,-0.0413727594402651,7.013605537046528,v1.0.0,train_oof,raw_model_margin_log_odds
+6,transformed,cat__tech_support_No,tech_support,Tech Support,0.18478869715124305,-0.046178340530542115,5.848523029672873,v1.0.0,train_oof,raw_model_margin_log_odds
+7,transformed,cat__contract_type_Two year,contract_type,Contract Type,0.17981240833270715,-0.05423029350866677,5.6910245451541455,v1.0.0,train_oof,raw_model_margin_log_odds
+8,transformed,cat__payment_method_Electronic check,payment_method,Payment Method,0.17234141082669166,-0.03116107932260519,5.454569060364413,v1.0.0,train_oof,raw_model_margin_log_odds
+9,transformed,num__total_charges,total_charges,Total Charges,0.15972081361397272,-0.06593169514018411,5.055129838243595,v1.0.0,train_oof,raw_model_margin_log_odds
+10,transformed,bin__paperless_billing,paperless_billing,Paperless Billing,0.1232016492538266,-0.021936977358226906,3.8993060401575406,v1.0.0,train_oof,raw_model_margin_log_odds
+11,transformed,cat__multiple_lines_No,multiple_lines,Multiple Lines,0.10608157185188961,-0.01010156908126423,3.3574592253977618,v1.0.0,train_oof,raw_model_margin_log_odds
+12,transformed,cat__streaming_movies_Yes,streaming_movies,Streaming Movies,0.07311297194517494,-0.011700817691043273,2.3140100383910625,v1.0.0,train_oof,raw_model_margin_log_odds
+13,transformed,cat__online_backup_No,online_backup,Online Backup,0.0673094792213165,-0.010292730639950806,2.1303307259045154,v1.0.0,train_oof,raw_model_margin_log_odds
+14,transformed,bin__has_dependents,has_dependents,Has Dependents,0.053937326359185245,-0.009792074293215084,1.7071049270534595,v1.0.0,train_oof,raw_model_margin_log_odds
+15,transformed,cat__streaming_tv_Yes,streaming_tv,Streaming TV,0.04756913116932154,-0.0020069407823546386,1.5055529014180034,v1.0.0,train_oof,raw_model_margin_log_odds
+16,transformed,bin__is_senior_citizen,is_senior_citizen,Senior Citizen,0.03774182962985283,-0.004405132757060011,1.1945208942705046,v1.0.0,train_oof,raw_model_margin_log_odds
+17,transformed,cat__contract_type_One year,contract_type,Contract Type,0.032595714175672454,-0.016672607358413995,1.0316474327919818,v1.0.0,train_oof,raw_model_margin_log_odds
+18,transformed,cat__internet_service_DSL,internet_service,Internet Service,0.02565535831458957,-0.0034545517614353698,0.8119866433961552,v1.0.0,train_oof,raw_model_margin_log_odds
+19,transformed,cat__payment_method_Mailed check,payment_method,Payment Method,0.01671647492723442,-0.0038119117615129094,0.5290728821301287,v1.0.0,train_oof,raw_model_margin_log_odds
+20,transformed,cat__gender_Female,gender,Gender,0.016670106458648557,-0.0024890035594601276,0.5276053299445471,v1.0.0,train_oof,raw_model_margin_log_odds
+21,transformed,cat__streaming_tv_No,streaming_tv,Streaming TV,0.01643715458660121,0.0014106431431288025,0.5202324526556337,v1.0.0,train_oof,raw_model_margin_log_odds
+22,transformed,cat__phone_service_No,phone_service,Phone Service,0.014029325810356721,-0.002215807810134614,0.4440251831284876,v1.0.0,train_oof,raw_model_margin_log_odds
+23,transformed,cat__internet_service_No,internet_service,Internet Service,0.011383410722807156,-0.004368338344966774,0.36028253240008806,v1.0.0,train_oof,raw_model_margin_log_odds
+24,transformed,cat__streaming_movies_No,streaming_movies,Streaming Movies,0.01103043453617369,-0.0002190745563528074,0.34911091103862396,v1.0.0,train_oof,raw_model_margin_log_odds
+25,transformed,cat__tech_support_Yes,tech_support,Tech Support,0.009547891441714668,-0.0034775851597480725,0.302188736879187,v1.0.0,train_oof,raw_model_margin_log_odds
+26,transformed,cat__multiple_lines_Yes,multiple_lines,Multiple Lines,0.009298225652936913,-6.242073918354496e-05,0.2942868676745298,v1.0.0,train_oof,raw_model_margin_log_odds
+27,transformed,cat__payment_method_Bank transfer (automatic),payment_method,Payment Method,0.006247815951214696,-0.0015995473353916606,0.19774204829167427,v1.0.0,train_oof,raw_model_margin_log_odds
+28,transformed,cat__device_protection_No,device_protection,Device Protection,0.005768955628082176,-0.0012000001253444522,0.18258622073829897,v1.0.0,train_oof,raw_model_margin_log_odds
+29,transformed,cat__payment_method_Credit card (automatic),payment_method,Payment Method,0.005587261229412796,-0.002656223316554635,0.17683563159858173,v1.0.0,train_oof,raw_model_margin_log_odds
+30,transformed,bin__has_partner,has_partner,Has Partner,0.0050400883681222305,0.00102685436670907,0.1595177267169284,v1.0.0,train_oof,raw_model_margin_log_odds
+31,transformed,cat__online_backup_Yes,online_backup,Online Backup,0.004525144995102348,-0.0007286066463130992,0.14321987829593286,v1.0.0,train_oof,raw_model_margin_log_odds
+32,transformed,cat__online_security_Yes,online_security,Online Security,0.004069050697882111,-0.0009552606086454853,0.1287845906288967,v1.0.0,train_oof,raw_model_margin_log_odds
+33,transformed,cat__phone_service_Yes,phone_service,Phone Service,0.003375933108747939,-0.00013752127104987388,0.1068475660986316,v1.0.0,train_oof,raw_model_margin_log_odds
+34,transformed,cat__gender_Male,gender,Gender,0.0029158744432391426,-0.0002481758747005854,0.09228680701699496,v1.0.0,train_oof,raw_model_margin_log_odds
+35,transformed,cat__device_protection_Yes,device_protection,Device Protection,0.0020572006184073734,-0.00025979140500586456,0.06510996277854252,v1.0.0,train_oof,raw_model_margin_log_odds
+36,transformed,cat__online_security_No internet service,online_security,Online Security,0.0016864490468232111,-0.0005348101929680666,0.0533757542575383,v1.0.0,train_oof,raw_model_margin_log_odds
+37,transformed,cat__online_backup_No internet service,online_backup,Online Backup,0.000987930012366778,-0.00048290646151760366,0.031267775129682714,v1.0.0,train_oof,raw_model_margin_log_odds
+38,transformed,cat__multiple_lines_No phone service,multiple_lines,Multiple Lines,0.0009493735084311916,-0.000158633463200967,0.03004746996661103,v1.0.0,train_oof,raw_model_margin_log_odds
+39,transformed,cat__device_protection_No internet service,device_protection,Device Protection,0.0,0.0,0.0,v1.0.0,train_oof,raw_model_margin_log_odds
+40,transformed,cat__streaming_movies_No internet service,streaming_movies,Streaming Movies,0.0,0.0,0.0,v1.0.0,train_oof,raw_model_margin_log_odds
+41,transformed,cat__tech_support_No internet service,tech_support,Tech Support,0.0,0.0,0.0,v1.0.0,train_oof,raw_model_margin_log_odds
+42,transformed,cat__streaming_tv_No internet service,streaming_tv,Streaming TV,0.0,0.0,0.0,v1.0.0,train_oof,raw_model_margin_log_odds

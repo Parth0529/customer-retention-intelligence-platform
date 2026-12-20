@@ -1,0 +1,106 @@
+name: RetentionIQ CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  lint-and-offline-tests:
+    name: Lint & Offline Tests (Python 3.13)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+          pip check
+
+      - name: Run Ruff lint checks
+        run: ruff check src tests app
+
+      - name: Run offline unit and Streamlit AppTest suite
+        env:
+          PYTHONPATH: src
+        run: pytest -m "not integration"
+
+  postgres-integration-tests:
+    name: PostgreSQL Integration Tests
+    runs-on: ubuntu-latest
+    needs: lint-and-offline-tests
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: retention_ci
+          POSTGRES_PASSWORD: retention_ci_password
+          POSTGRES_DB: retention_ci_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      DATABASE_URL: postgresql+psycopg://retention_ci:retention_ci_password@localhost:5432/retention_ci_db
+      PYTHONPATH: src
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Acquire & clean dataset, initialize PostgreSQL, and populate frozen predictions/Phase 5 tables
+        run: |
+          python -m retention.download_data
+          python -m retention.data_pipeline
+          python -m retention.db
+          python -c "
+          import json, pandas as pd
+          from retention.config import DEFAULT_CLEANED_DATA_PATH, MODELS_DIR
+          from retention.db import get_engine, initialize_predictions_schema, load_predictions
+          from retention.predict import load_model_artifact, predict_churn
+          df = pd.read_csv(DEFAULT_CLEANED_DATA_PATH)
+          split_ids = json.loads((MODELS_DIR / 'split_ids.json').read_text())
+          train_set = set(split_ids['train_customer_ids'])
+          test_set = set(split_ids['test_customer_ids'])
+          pipe, meta = load_model_artifact()
+          preds = predict_churn(pipe, df, threshold=float(meta['selected_threshold']))
+          preds['model_version'] = str(meta['model_version'])
+          preds['model_name'] = str(meta['selected_model'])
+          preds['evaluation_split'] = preds['customer_id'].map(
+              lambda c: 'test_holdout' if c in test_set else 'train_oof'
+          )
+          eng = get_engine()
+          initialize_predictions_schema(eng)
+          load_predictions(eng, preds)
+          eng.dispose()
+          "
+          python -m retention.phase5_pipeline
+
+      - name: Run PostgreSQL integration tests
+        run: pytest -m integration

@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=75.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "customer-retention-intelligence-platform"
+version = "0.1.0"
+description = "End-to-end customer churn analytics, ML modeling, SHAP explainability, and retention planning platform using the IBM Telco Customer Churn dataset."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.2.3,<3.0",
+    "numpy>=2.1.0,<3.0",
+    "scikit-learn>=1.6.0,<2.0",
+    "xgboost>=3.0.0,<4.0",
+    "shap>=0.50.0,<1.0",
+    "plotly>=5.24.0,<7.0",
+    "streamlit>=1.41.0,<2.0",
+    "sqlalchemy>=2.0.36,<3.0",
+    "psycopg[binary]>=3.2.3,<4.0",
+    "python-dotenv>=1.0.1,<2.0",
+    "joblib>=1.4.2,<2.0",
+    "matplotlib>=3.9.2,<4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0,<9.0",
+    "ruff>=0.8.0,<1.0",
+    "ipykernel>=6.29.5,<7.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-v --strict-markers"
+markers = [
+    "integration: tests requiring a live PostgreSQL database",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["src", "tests", "app"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "UP"]
+ignore = []

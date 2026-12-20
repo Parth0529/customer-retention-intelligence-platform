@@ -1,0 +1,13 @@
+# Production runtime dependencies (Python 3.13 compatible Windows/Linux wheels)
+pandas>=2.2.3,<3.0
+numpy>=2.1.0,<3.0
+scikit-learn>=1.6.0,<2.0
+xgboost>=3.0.0,<4.0
+shap>=0.50.0,<1.0
+plotly>=5.24.0,<7.0
+streamlit>=1.41.0,<2.0
+sqlalchemy>=2.0.36,<3.0
+psycopg[binary]>=3.2.3,<4.0
+python-dotenv>=1.0.1,<2.0
+joblib>=1.4.2,<2.0
+matplotlib>=3.9.2,<4.0
